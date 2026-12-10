@@ -1,5 +1,5 @@
 name: Trivy IaC Scan (CloudFormation)
-
+# comment for ci/cd pipeline job
 on:
   workflow_dispatch:
     inputs:
