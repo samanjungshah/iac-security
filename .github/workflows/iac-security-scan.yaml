@@ -32,7 +32,7 @@ jobs:
         with:
           scan-type: "config"
           scan-ref: "."
-          severity: ${{ inputs.severity }}
+          severity: ${{ inputs.severity || 'CRITICAL,HIGH,MEDIUM'}} 
           format: "sarif"
           output: "trivy-scan.sarif"
           exit-code: "0"
@@ -41,4 +41,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: trivy-scan
-          path: trivy-scan.sarif
+          path: trivy-scan.txt
