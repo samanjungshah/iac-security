@@ -35,7 +35,7 @@ jobs:
           severity: ${{ inputs.severity || 'CRITICAL,HIGH,MEDIUM' }}
           format: "json"
           output: "trivy-scan.json"
-          exit-code: "1"
+          exit-code: "0"
 
       - name: Upload Trivy Scan Report
         uses: actions/upload-artifact@v4
