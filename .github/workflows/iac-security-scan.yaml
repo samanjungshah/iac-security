@@ -1,7 +1,21 @@
 name: Trivy IaC Scan (CloudFormation)
-# comment adding for github action
+
 on:
   workflow_dispatch:
+    inputs:
+      severity:
+        description: "Choose severity level:"
+        required: true
+        default: "CRITICAL,HIGH,MEDIUM"
+        type: choice
+        options:
+          - CRITICAL
+          - HIGH
+          - MEDIUM
+          - "CRITICAL,HIGH"
+          - "MEDIUM,HIGH"
+          - "CRITICAL,MEDIUM"
+          - "CRITICAL,HIGH,MEDIUM"
   push:
     branches: [ "main" ]
 
@@ -18,7 +32,13 @@ jobs:
         with:
           scan-type: "config"
           scan-ref: "."
-          severity: "CRITICAL,HIGH,MEDIUM"
-          format: "table"
+          severity: ${{ inputs.severity }}
+          format: "sarif"
+          output: "trivy-scan.sarif"
           exit-code: "0"
 
+      - name: Download Trivy Scan Report Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: trivy-scan
+          path: trivy-scan.sarif
