@@ -32,13 +32,14 @@ jobs:
         with:
           scan-type: "config"
           scan-ref: "."
-          severity: ${{ inputs.severity || 'CRITICAL,HIGH,MEDIUM'}} 
-          format: "txt"
-          output: "trivy-scan.txt"
+          severity: ${{ inputs.severity || 'CRITICAL,HIGH,MEDIUM' }}
+          format: "json"
+          output: "trivy-scan.json"
           exit-code: "0"
 
-      - name: Download Trivy Scan Report Report
+      - name: Upload Trivy Scan Report
         uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: trivy-scan
-          path: trivy-scan.txt
+          path: trivy-scan.json
