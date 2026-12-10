@@ -1,5 +1,5 @@
 name: Trivy IaC Scan (CloudFormation)
-
+# comment adding for github action
 on:
   workflow_dispatch:
   push:
